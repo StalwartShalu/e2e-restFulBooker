@@ -25,10 +25,17 @@ public class AuthSteps extends utils {
     }
     @Given("the user has valid username and password")
     public void the_user_has_valid_username_and_password() throws IOException {
+        String username = globalData("API_USERNAME");
+        String password = globalData("API_PASSWORD");
+
+        AuthRequest request = new AuthRequest();
+        request.setUsername(username);
+        request.setPassword(password);
+
         req = given()
                 .spec(reqSpec())
                 .contentType("application/json")
-                .body(context.token);
+                .body(request);
     }
 
     @When("the user sends POST request to create auth token")
