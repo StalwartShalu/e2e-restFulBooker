@@ -8,7 +8,7 @@ import org.junit.runner.RunWith;
 @CucumberOptions(
         features = "src/test/java/org/features",
         glue = {"org.stepDefinitions"},
-        plugin = {"pretty", "json:target/jsonReports/cucumber-report.json"},
+        plugin = {"pretty"},
         monochrome = true,
         tags = ""
 )
